@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-010921-C97C-CGraphOrdinaryDistanceQuotientIntegrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Manna, Mandal and Tura ask in the last clause of Open Problem 14.6 to “develop the \\(\\mathcal C\\)-graph theory of \\(D\\) through the quotient matrix, including integrality.” The ordinary distance matrix \\(D\\) has entries given by shortest-path lengths. The preceding clauses concern the distance signless Laplacian \\(D^Q\\).\n\nFor a connected \\(\\mathcal C\\)-graph \\(G=C(\\alpha_1,\\ldots,\\alpha_m)\\) with creation blocks \\(C_i\\) of sizes \\(\\alpha_i\\), determine the ordinary-distance quotient \\(Q_D\\) on the creation blocks, compute its characteristic polynomial and hence the full distance characteristic polynomial, and give an exact criterion on the sizes for all eigenvalues of \\(D\\) to be integers.\n\nFor \\(m\\ge 2\\), the Lean target specifies the following formulas. Put \\(c_i=2\\) if \\(m-i\\) is even and \\(c_i=1\\) otherwise, and put \\(r_i=3-c_i\\). The predicted row sum \\(\\sum_{v\\in C_j}D_{uv}\\) for any \\(u\\in C_i\\) equals \\((\\alpha_i-1)c_i\\) if \\(i=j\\), and \\(\\alpha_jr_{\\max(i,j)}\\) otherwise. In \\(\\mathbb Q[x]\\), put\n$$\nb_i=(x+c_i)/\\alpha_i-c_i,\\qquad\nd_i=b_i+b_{i+1}+2r_{i+1},\\quad s_i=-b_{i+1}-r_{i+1}\\quad(i<m),\\qquad d_m=b_m.\n$$\nWith \\(K_0=1,\\ K_1=d_1,\\ K_\\ell=d_\\ell K_{\\ell-1}-s_{\\ell-1}^{\\,2}K_{\\ell-2}\\) for \\(2\\le\\ell\\le m\\), set \\(P=(\\prod_i\\alpha_i)K_m\\). Show that\n$$\n\\chi_{Q_D}(x)=P(x),\\qquad\n\\chi_D(x)=P(x)\\prod_{i=1}^m(x+c_i)^{\\alpha_i-1}.\n$$\nFor \\(B=2(\\sum_i\\alpha_i-1)\\), show that the spectrum of \\(D\\) is integral exactly when \\(P(x)\\) divides \\(\\prod_{k=-B}^{B}(x-k)^m\\) in \\(\\mathbb Q[x]\\). In the connected one-block case, the distance characteristic polynomial is \\(x\\) and the spectrum is integral.",
+          "title": "Manna–Mandal–Tura Open Problem 14.6 on the ordinary distance quotient and integral spectrum of C-graphs",
+          "value": "The creation-block quotient reduces a distance spectrum on ∑αᵢ vertices to a polynomial of degree m and explicit integer local factors. The divisibility condition gives an exact test for integrality from the creation sizes."
+        },
+        "zh": {
+          "statement": "Manna、Mandal 与 Tura 在开放问题 14.6 的末句要求用商矩阵发展 \\(\\mathcal C\\)-图的普通距离矩阵 \\(D\\) 理论，并讨论整谱性。\\(D\\) 的元素是图上的最短路长度。14.6 的前几问涉及距离无符号拉普拉斯矩阵 \\(D^Q\\)。\n\n对连通 \\(\\mathcal C\\)-图 \\(G=C(\\alpha_1,\\ldots,\\alpha_m)\\)，设第 \\(i\\) 个生成块 \\(C_i\\) 的大小为 \\(\\alpha_i\\)。求 \\(D\\) 关于生成块的商矩阵 \\(Q_D\\) 及其特征多项式，由此求出 \\(D\\) 的完整特征多项式，并给出 \\(D\\) 的全部特征值为整数的块大小判据。\n\n当 \\(m\\ge 2\\) 时，Lean 目标采用以下公式。若 \\(m-i\\) 为偶数，取 \\(c_i=2\\)，否则取 \\(c_i=1\\)。令 \\(r_i=3-c_i\\)。对任意 \\(u\\in C_i\\)，到第 \\(j\\) 块的行和 \\(\\sum_{v\\in C_j}D_{uv}\\) 在 \\(i=j\\) 时应为 \\((\\alpha_i-1)c_i\\)，其余情形应为 \\(\\alpha_jr_{\\max(i,j)}\\)。在 \\(\\mathbb Q[x]\\) 中令\n$$\nb_i=(x+c_i)/\\alpha_i-c_i,\\qquad\nd_i=b_i+b_{i+1}+2r_{i+1},\\quad s_i=-b_{i+1}-r_{i+1}\\quad(i<m),\\qquad d_m=b_m.\n$$\n设 \\(K_0=1,\\ K_1=d_1\\)，且当 \\(2\\le\\ell\\le m\\) 时 \\(K_\\ell=d_\\ell K_{\\ell-1}-s_{\\ell-1}^{\\,2}K_{\\ell-2}\\)。令 \\(P=(\\prod_i\\alpha_i)K_m\\)。证明\n$$\n\\chi_{Q_D}(x)=P(x),\\qquad\n\\chi_D(x)=P(x)\\prod_{i=1}^m(x+c_i)^{\\alpha_i-1}.\n$$\n令 \\(B=2(\\sum_i\\alpha_i-1)\\)。证明 \\(D\\) 为整谱当且仅当 \\(P(x)\\) 在 \\(\\mathbb Q[x]\\) 中整除 \\(\\prod_{k=-B}^{B}(x-k)^m\\)。连通的单块情形下，距离特征多项式为 \\(x\\)，且 \\(D\\) 为整谱。",
+          "title": "Manna–Mandal–Tura 开放问题 14.6：C-图的普通距离商矩阵与整谱性",
+          "value": "生成块商矩阵把顶点数为 ∑αᵢ 的距离谱化为一个次数为 m 的多项式及显式整数局部因子。整除条件给出仅用块大小检验整谱性的精确方法。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pallabi Manna",
+          "Santanu Mandal",
+          "Fernando C. Tura"
+        ],
+        "locator": "Open Problem 14.6, p. 23, last clause on D. The C-graph distance-integrality part of Open Problem 14.1, p. 22, overlaps.",
+        "path": "README.md",
+        "prior_credit": "The survey gives the general twin-class factorization in Lemma 2.7 and the local distance eigenvalues in Proposition 6.1. The trureturing project’s registered_result at the cited revision proves the recursive C-graph quotient continuant, the full factorization and the bounded divisibility criterion for positive sizes of either block-count parity, together with the connected singleton. The research record leaves a structural classification of integral creation sequences open.\n\n原文引理 2.7 给出一般的孪生类特征多项式分解，命题 6.1 给出局部距离特征值。trureturing 项目在所引提交中的 registered_result 给出递推 C-图的商矩阵递推式、完整特征多项式分解和有界整除判据，适用于任意正块大小、奇偶两类块数以及连通的单顶点情形。按生成序列作结构分类仍是研究记录中的后续问题。",
+        "revision": "9457131ebaf688df6ba592d0c8b11bb939243288",
+        "sha256": "e09f3f862422a5eaa3fd8fb6856465ccd933528f1194813bac4e1ce2af107c28"
+      },
+      "state": "preparing",
+      "target_digest": "49dfbd87fa88b974580ce88d09b330b90406520b913ff0a18cae36853371e09c"
+    }
+  }
 }
