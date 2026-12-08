@@ -24,6 +24,30 @@
           "value": "生成块商矩阵把顶点数为 ∑αᵢ 的距离谱化为一个次数为 m 的多项式及显式整数局部因子。整除条件给出仅用块大小检验整谱性的精确方法。"
         }
       },
+      "review": {
+        "boundary_cases": "All positive sizes are allowed, including one inside a multiblock sequence. The final block has within-distance two and cross-distance one. The connected one-block case has exactly one vertex and polynomial X.",
+        "correspondence": {
+          "conclusion": "Connectivity, exact equitable row sums, degree-m quotient continuant, full distance characteristic polynomial including local multiplicities, bounded rational divisibility if and only if the real distance spectrum is integral, and the connected singleton result.",
+          "correspondence": "The one-based formulas and zero-based Lean indices coincide. The English and Chinese registry statements match in all hypotheses, polynomials, exponents, and directions. The exact row sums are quantified for every actual vertex in each creation block. The real spectrum interpretation is justified by symmetry.",
+          "definitions": "Definition 2.3 is the recursive complement of the previous graph disjoint-unioned with a complete graph. Target.lean uses the corresponding recursive disjoint vertex type, chronological block equivalence and actual graph shortest-path dist, with rational and real casts.",
+          "hypotheses": "Every list of natural block sizes with length at least two and every entry strictly positive, with no parity restriction. One-block size is restricted by actual graph connectedness.",
+          "reviewer": "site-review-SlyFB65u7utlrOp_xjHezRC6FnV9kZ2z1UJdd53lC4I",
+          "scope": "The selected ordinary-distance subquestion is given a precise mathematical instantiation. 14.1 overlaps only for C-graph ordinary-distance integrality. The other 14.6 distance signless Laplacian clauses are independent. The research dossier separately records a written polynomial-time factorization corollary and leaves structural classification of integral sequences open.",
+          "source_statement": "I read arXiv:2611.06981v1 PDF pp. 4–5, 14, 22–23 and checked its HTML anchors. The exact selected passage is the final clause of Open Problem 14.6, “develop the C-graph theory of D through the quotient matrix, including integrality.” The C-graph ordinary-distance integrality question overlaps 14.1."
+        },
+        "dependencies": "The frozen target imports Mathlib alone. The mathematical argument uses native finite graph distance, equitable block decomposition, determinant-one adjacent differences and real symmetric spectral theory. The prior result is the exact pinned theorem at trureturing commit 5946c2135a8058501e3e5253290a7f766ae1443c.",
+        "domains": "Finite simple undirected C-graphs with positive natural creation sizes, any parity, rational quotient and distance characteristic polynomials, and real eigenvalues of the actual distance matrix.",
+        "evidence": {
+          "audit_sha256": "6624a11086d8d4125c755a18bae5bbdd8df0e019dabd99d408a48439981caf9e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0df170b59bab83fbce70543fa207407dd6e98c1b27fbe58f5ca21a4057e074cc"
+        },
+        "nonvacuity": "The admissible lists include [1,1], [2,1], [1,1,1], and [2,1,2]. These exercise both parities, singleton blocks, shared local roots and noninteger spectrum. The size-one single-block graph is connected.",
+        "preparer": "site-publication-9457131ebaf688df6ba592d0c8b11bb939243288",
+        "reviewer": "site-review-SlyFB65u7utlrOp_xjHezRC6FnV9kZ2z1UJdd53lC4I",
+        "source_sha256": "e09f3f862422a5eaa3fd8fb6856465ccd933528f1194813bac4e1ce2af107c28",
+        "target_digest": "49dfbd87fa88b974580ce88d09b330b90406520b913ff0a18cae36853371e09c"
+      },
       "source": {
         "authors": [
           "Pallabi Manna",
@@ -36,7 +60,7 @@
         "revision": "9457131ebaf688df6ba592d0c8b11bb939243288",
         "sha256": "e09f3f862422a5eaa3fd8fb6856465ccd933528f1194813bac4e1ce2af107c28"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "49dfbd87fa88b974580ce88d09b330b90406520b913ff0a18cae36853371e09c"
     }
   }
