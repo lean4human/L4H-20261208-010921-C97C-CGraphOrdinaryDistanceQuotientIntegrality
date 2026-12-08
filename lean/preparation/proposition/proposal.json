@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The construction is connected for \\(m\\ge 2\\).",
+      "id": "graph-domain",
+      "lean_fragment": "(recursiveCGraph sizes).Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The predicted row sum \\(\\sum_{v\\in C_j}D_{uv}\\) for any \\(u\\in C_i\\) equals \\((\\alpha_i-1)c_i\\) if \\(i=j\\), and \\(\\alpha_jr_{\\max(i,j)}\\) otherwise.",
+      "id": "quotient-rows",
+      "lean_fragment": "Q i j = ∑ v : Fin sizes[j], D (vertex ⟨i, u⟩) (vertex ⟨j, v⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\chi_{Q_D}(x)=P(x)",
+      "id": "quotient-polynomial",
+      "lean_fragment": "Q.charpoly = P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\chi_D(x)=P(x)\\prod_{i=1}^m(x+c_i)^{\\alpha_i-1}.",
+      "id": "full-polynomial",
+      "lean_fragment": "D.charpoly = P * ordinaryDistanceLocalPolynomial sizes",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For \\(B=2(\\sum_i\\alpha_i-1)\\), show that the spectrum of \\(D\\) is integral exactly when \\(P(x)\\) divides \\(\\prod_{k=-B}^{B}(x-k)^m\\) in \\(\\mathbb Q[x]\\).",
+      "id": "integrality",
+      "lean_fragment": "(ordinaryDistanceIntegral sizes ↔ P ∣ ordinaryDistanceLatticePolynomial sizes)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the connected one-block case, the distance characteristic polynomial is \\(x\\) and the spectrum is integral.",
+      "id": "singleton",
+      "lean_fragment": "(ordinaryDistanceMatrix [a]).charpoly = X ∧ ordinaryDistanceIntegral [a]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9457131ebaf688df6ba592d0c8b11bb939243288",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies the exact quotient row sums, continuant and full characteristic polynomial, and a necessary-and-sufficient bounded rational polynomial divisibility test. It includes the connected singleton.",
+      "credit": "Manna, Mandal and Tura pose the ordinary-distance question in arXiv:2611.06981v1, Open Problem 14.6 final clause. Lemma 2.7 and Proposition 6.1 give general local factors. The fixed trureturing result registered_result proves the explicit formulas across both parities.",
+      "motivation": "The creation-block quotient replaces an N-dimensional distance matrix by an m-dimensional matrix and explicit integer local factors.",
+      "statement": "Manna, Mandal and Tura ask in the last clause of Open Problem 14.6 to “develop the \\(\\mathcal C\\)-graph theory of \\(D\\) through the quotient matrix, including integrality.” The ordinary distance matrix \\(D\\) has entries given by shortest-path lengths. The preceding clauses concern the distance signless Laplacian \\(D^Q\\).\n\nFor a connected \\(\\mathcal C\\)-graph \\(G=C(\\alpha_1,\\ldots,\\alpha_m)\\) with creation blocks \\(C_i\\) of sizes \\(\\alpha_i\\), determine the ordinary-distance quotient \\(Q_D\\) on the creation blocks, compute its characteristic polynomial and hence the full distance characteristic polynomial, and give an exact criterion on the sizes for all eigenvalues of \\(D\\) to be integers.\n\nFor \\(m\\ge 2\\), the Lean target specifies the following formulas. Put \\(c_i=2\\) if \\(m-i\\) is even and \\(c_i=1\\) otherwise, and put \\(r_i=3-c_i\\). The predicted row sum \\(\\sum_{v\\in C_j}D_{uv}\\) for any \\(u\\in C_i\\) equals \\((\\alpha_i-1)c_i\\) if \\(i=j\\), and \\(\\alpha_jr_{\\max(i,j)}\\) otherwise. In \\(\\mathbb Q[x]\\), put\n$$\nb_i=(x+c_i)/\\alpha_i-c_i,\\qquad\nd_i=b_i+b_{i+1}+2r_{i+1},\\quad s_i=-b_{i+1}-r_{i+1}\\quad(i<m),\\qquad d_m=b_m.\n$$\nWith \\(K_0=1,\\ K_1=d_1,\\ K_\\ell=d_\\ell K_{\\ell-1}-s_{\\ell-1}^{\\,2}K_{\\ell-2}\\) for \\(2\\le\\ell\\le m\\), set \\(P=(\\prod_i\\alpha_i)K_m\\). Show that\n$$\n\\chi_{Q_D}(x)=P(x),\\qquad\n\\chi_D(x)=P(x)\\prod_{i=1}^m(x+c_i)^{\\alpha_i-1}.\n$$\nFor \\(B=2(\\sum_i\\alpha_i-1)\\), show that the spectrum of \\(D\\) is integral exactly when \\(P(x)\\) divides \\(\\prod_{k=-B}^{B}(x-k)^m\\) in \\(\\mathbb Q[x]\\). In the connected one-block case, the distance characteristic polynomial is \\(x\\) and the spectrum is integral.",
+      "title": "Manna–Mandal–Tura Open Problem 14.6 on the ordinary distance quotient and integral spectrum of C-graphs"
+    },
+    "zh": {
+      "contribution": "冻结命题给出实际生成块的商矩阵行和、连分行列式递推、完整特征多项式和有界有理多项式整除的充要判据，并覆盖连通单顶点情形。",
+      "credit": "Manna、Mandal 与 Tura 的 arXiv:2611.06981v1 开放问题 14.6 末句提出普通距离矩阵问题。引理 2.7 及命题 6.1 给出一般局部分解，固定 trureturing 定理 registered_result 给出两种奇偶情形的显式公式。",
+      "motivation": "生成块商矩阵将 N 维距离矩阵的谱问题化为 m 维矩阵的特征多项式与显式整数局部因子。",
+      "statement": "Manna、Mandal 与 Tura 在开放问题 14.6 的末句要求用商矩阵发展 \\(\\mathcal C\\)-图的普通距离矩阵 \\(D\\) 理论，并讨论整谱性。\\(D\\) 的元素是图上的最短路长度。14.6 的前几问涉及距离无符号拉普拉斯矩阵 \\(D^Q\\)。\n\n对连通 \\(\\mathcal C\\)-图 \\(G=C(\\alpha_1,\\ldots,\\alpha_m)\\)，设第 \\(i\\) 个生成块 \\(C_i\\) 的大小为 \\(\\alpha_i\\)。求 \\(D\\) 关于生成块的商矩阵 \\(Q_D\\) 及其特征多项式，由此求出 \\(D\\) 的完整特征多项式，并给出 \\(D\\) 的全部特征值为整数的块大小判据。\n\n当 \\(m\\ge 2\\) 时，Lean 目标采用以下公式。若 \\(m-i\\) 为偶数，取 \\(c_i=2\\)，否则取 \\(c_i=1\\)。令 \\(r_i=3-c_i\\)。对任意 \\(u\\in C_i\\)，到第 \\(j\\) 块的行和 \\(\\sum_{v\\in C_j}D_{uv}\\) 在 \\(i=j\\) 时应为 \\((\\alpha_i-1)c_i\\)，其余情形应为 \\(\\alpha_jr_{\\max(i,j)}\\)。在 \\(\\mathbb Q[x]\\) 中令\n$$\nb_i=(x+c_i)/\\alpha_i-c_i,\\qquad\nd_i=b_i+b_{i+1}+2r_{i+1},\\quad s_i=-b_{i+1}-r_{i+1}\\quad(i<m),\\qquad d_m=b_m.\n$$\n设 \\(K_0=1,\\ K_1=d_1\\)，且当 \\(2\\le\\ell\\le m\\) 时 \\(K_\\ell=d_\\ell K_{\\ell-1}-s_{\\ell-1}^{\\,2}K_{\\ell-2}\\)。令 \\(P=(\\prod_i\\alpha_i)K_m\\)。证明\n$$\n\\chi_{Q_D}(x)=P(x),\\qquad\n\\chi_D(x)=P(x)\\prod_{i=1}^m(x+c_i)^{\\alpha_i-1}.\n$$\n令 \\(B=2(\\sum_i\\alpha_i-1)\\)。证明 \\(D\\) 为整谱当且仅当 \\(P(x)\\) 在 \\(\\mathbb Q[x]\\) 中整除 \\(\\prod_{k=-B}^{B}(x-k)^m\\)。连通的单块情形下，距离特征多项式为 \\(x\\)，且 \\(D\\) 为整谱。",
+      "title": "Manna–Mandal–Tura 开放问题 14.6：C-图的普通距离商矩阵与整谱性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-010921-C97C-CGraphOrdinaryDistanceQuotientIntegrality",
+  "review_scope": {
+    "boundary_cases": "All positive sizes are allowed, including one inside a multiblock sequence. The final block has within-distance two and cross-distance one. The connected one-block case has exactly one vertex and polynomial X.",
+    "correspondence": {
+      "conclusion": "Connectivity, exact equitable row sums, degree-m quotient continuant, full distance characteristic polynomial including local multiplicities, bounded rational divisibility if and only if the real distance spectrum is integral, and the connected singleton result.",
+      "correspondence": "The one-based formulas and zero-based Lean indices coincide. The English and Chinese registry statements match in all hypotheses, polynomials, exponents, and directions. The exact row sums are quantified for every actual vertex in each creation block. The real spectrum interpretation is justified by symmetry.",
+      "definitions": "Definition 2.3 is the recursive complement of the previous graph disjoint-unioned with a complete graph. Target.lean uses the corresponding recursive disjoint vertex type, chronological block equivalence and actual graph shortest-path dist, with rational and real casts.",
+      "hypotheses": "Every list of natural block sizes with length at least two and every entry strictly positive, with no parity restriction. One-block size is restricted by actual graph connectedness.",
+      "reviewer": "site-review-SlyFB65u7utlrOp_xjHezRC6FnV9kZ2z1UJdd53lC4I",
+      "scope": "The selected ordinary-distance subquestion is given a precise mathematical instantiation. 14.1 overlaps only for C-graph ordinary-distance integrality. The other 14.6 distance signless Laplacian clauses are independent. The research dossier separately records a written polynomial-time factorization corollary and leaves structural classification of integral sequences open.",
+      "source_statement": "I read arXiv:2611.06981v1 PDF pp. 4–5, 14, 22–23 and checked its HTML anchors. The exact selected passage is the final clause of Open Problem 14.6, “develop the C-graph theory of D through the quotient matrix, including integrality.” The C-graph ordinary-distance integrality question overlaps 14.1."
+    },
+    "dependencies": "The frozen target imports Mathlib alone. The mathematical argument uses native finite graph distance, equitable block decomposition, determinant-one adjacent differences and real symmetric spectral theory. The prior result is the exact pinned theorem at trureturing commit 5946c2135a8058501e3e5253290a7f766ae1443c.",
+    "domains": "Finite simple undirected C-graphs with positive natural creation sizes, any parity, rational quotient and distance characteristic polynomials, and real eigenvalues of the actual distance matrix.",
+    "nonvacuity": "The admissible lists include [1,1], [2,1], [1,1,1], and [2,1,2]. These exercise both parities, singleton blocks, shared local roots and noninteger spectrum. The size-one single-block graph is connected.",
+    "preparer": "site-publication-9457131ebaf688df6ba592d0c8b11bb939243288",
+    "reviewer": "site-review-SlyFB65u7utlrOp_xjHezRC6FnV9kZ2z1UJdd53lC4I",
+    "source_sha256": "e09f3f862422a5eaa3fd8fb6856465ccd933528f1194813bac4e1ce2af107c28",
+    "target_digest": "49dfbd87fa88b974580ce88d09b330b90406520b913ff0a18cae36853371e09c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pallabi Manna",
+      "Santanu Mandal",
+      "Fernando C. Tura"
+    ],
+    "locator": "Open Problem 14.6, p. 23, last clause on D. The C-graph distance-integrality part of Open Problem 14.1, p. 22, overlaps.",
+    "path": "README.md",
+    "prior_credit": "The survey gives the general twin-class factorization in Lemma 2.7 and the local distance eigenvalues in Proposition 6.1. The trureturing project’s registered_result at the cited revision proves the recursive C-graph quotient continuant, the full factorization and the bounded divisibility criterion for positive sizes of either block-count parity, together with the connected singleton. The research record leaves a structural classification of integral creation sequences open.\n\n原文引理 2.7 给出一般的孪生类特征多项式分解，命题 6.1 给出局部距离特征值。trureturing 项目在所引提交中的 registered_result 给出递推 C-图的商矩阵递推式、完整特征多项式分解和有界整除判据，适用于任意正块大小、奇偶两类块数以及连通的单顶点情形。按生成序列作结构分类仍是研究记录中的后续问题。",
+    "revision": "9457131ebaf688df6ba592d0c8b11bb939243288",
+    "sha256": "e09f3f862422a5eaa3fd8fb6856465ccd933528f1194813bac4e1ce2af107c28"
+  },
+  "source_digest": "e09f3f862422a5eaa3fd8fb6856465ccd933528f1194813bac4e1ce2af107c28",
+  "sources": {
+    "README.md": {
+      "sha256": "e09f3f862422a5eaa3fd8fb6856465ccd933528f1194813bac4e1ce2af107c28"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Polynomial\nopen scoped BigOperators Classical\n\n/-- Vertices in reverse creation order, with each new block the right summand. -/\ndef CGraphVertices : List ℕ → Type\n  | [] => PEmpty\n  | a :: rest => CGraphVertices rest ⊕ Fin a\n\n/-- The complement of the disjoint union with the next complete graph (Definition 2.3). -/\ndef cGraphFromReverse : (rev : List ℕ) → SimpleGraph (CGraphVertices rev)\n  | [] => ⊥\n  | a :: rest => ((cGraphFromReverse rest).sum (⊤ : SimpleGraph (Fin a)))ᶜ\n\ndef recursiveCGraph (sizes : List ℕ) : SimpleGraph (CGraphVertices sizes.reverse) :=\n  cGraphFromReverse sizes.reverse\n\nprivate def reverseBlockCoordinates : (rev : List ℕ) →\n    CGraphVertices rev ≃ (Σ i : Fin rev.length, Fin rev[i])\n  | [] =>\n    { toFun := PEmpty.elim\n      invFun := fun s => Fin.elim0 s.1\n      left_inv := fun v => PEmpty.elim v\n      right_inv := fun s => Fin.elim0 s.1 }\n  | a :: rest =>\n    { toFun := fun v => match v with\n      | .inr x => ⟨0, x⟩\n      | .inl x => let s := reverseBlockCoordinates rest x; ⟨s.1.succ, s.2⟩\n      invFun := fun s => Fin.cases\n        (motive := fun i => Fin (a :: rest)[i] → (CGraphVertices rest ⊕ Fin a))\n        Sum.inr (fun i x => Sum.inl ((reverseBlockCoordinates rest).symm ⟨i, x⟩)) s.1 s.2\n      left_inv := by\n        intro v\n        rcases v with v | v\n        · change Sum.inl ((reverseBlockCoordinates rest).symm (reverseBlockCoordinates rest v)) =\n              (Sum.inl v : CGraphVertices rest ⊕ Fin a)\n          rw [Equiv.symm_apply_apply]\n        · rfl\n      right_inv := by\n        rintro ⟨i, x⟩\n        revert x\n        induction i using Fin.cases with\n        | zero =>\n          intro x\n          rfl\n        | succ j =>\n          intro x\n          let liftBlock (s : Σ i : Fin rest.length, Fin rest[i]) :\n              Σ i : Fin (a :: rest).length, Fin (a :: rest)[i] := ⟨s.1.succ, s.2⟩\n          change liftBlock (reverseBlockCoordinates rest ((reverseBlockCoordinates rest).symm ⟨j, x⟩)) =\n            liftBlock ⟨j, x⟩\n          rw [Equiv.apply_symm_apply] }\n\nprivate instance cGraphVertexFintype (rev : List ℕ) : Fintype (CGraphVertices rev) :=\n  Fintype.ofEquiv _ (reverseBlockCoordinates rev).symm\n\nprivate def chronologicalBlockIndex (sizes : List ℕ) : Fin sizes.reverse.length ≃ Fin sizes.length :=\n  (finCongr List.length_reverse).trans Fin.revPerm\n\n/-- The vertex's actual creation block and its position in that block. -/\ndef creationBlockCoordinates (sizes : List ℕ) :\n    CGraphVertices sizes.reverse ≃ (Σ i : Fin sizes.length, Fin sizes[i]) :=\n  (reverseBlockCoordinates sizes.reverse).trans\n    (Equiv.sigmaCongr (chronologicalBlockIndex sizes) fun i =>\n      finCongr (by\n        change sizes.reverse[i.val] = sizes[(chronologicalBlockIndex sizes i).val]\n        rw [List.getElem_reverse]\n        congr 1\n        simp [chronologicalBlockIndex, Fin.revPerm_apply, Fin.val_rev]\n        omega))\n\ndef cGraphWithinDistance (m i : ℕ) : ℕ := if (m - 1 - i) % 2 = 0 then 2 else 1\n\ndef cGraphAcrossDistance (m i : ℕ) : ℕ := 3 - cGraphWithinDistance m i\n\nnoncomputable def ordinaryDistanceMatrix (sizes : List ℕ) :\n    Matrix (CGraphVertices sizes.reverse) (CGraphVertices sizes.reverse) ℚ :=\n  fun u v => ((recursiveCGraph sizes).dist u v : ℚ)\n\n/-- The proposed row sum to block j from any vertex of block i. -/\ndef ordinaryDistanceQuotient (sizes : List ℕ) :\n    Matrix (Fin sizes.length) (Fin sizes.length) ℚ :=\n  fun i j => if i = j then\n    ((sizes[i] : ℚ) - 1) * cGraphWithinDistance sizes.length i.val\n  else (sizes[j] : ℚ) * cGraphAcrossDistance sizes.length (max i.val j.val)\n\nprivate noncomputable def quotientContinuant (d s : ℕ → ℚ[X]) : ℕ → ℚ[X]\n  | 0 => 1\n  | 1 => d 0\n  | n + 2 => d (n + 1) * quotientContinuant d s (n + 1) -\n      s n ^ 2 * quotientContinuant d s n\n\n/-- The proposed quotient characteristic polynomial, evaluated by a continuant. -/\nnoncomputable def ordinaryDistanceQuotientPolynomial (sizes : List ℕ) : ℚ[X] :=\n  let m := sizes.length\n  let a (i : ℕ) : ℕ := if h : i < m then sizes[i] else 0\n  let b (i : ℕ) := (X + C (cGraphWithinDistance m i : ℚ)) * C ((a i : ℚ)⁻¹) -\n    C (cGraphWithinDistance m i : ℚ)\n  let r (i : ℕ) := C (cGraphAcrossDistance m i : ℚ)\n  let d (i : ℕ) := if i + 1 < m then b i + b (i + 1) + 2 * r (i + 1) else b i\n  let s (i : ℕ) := -b (i + 1) - r (i + 1)\n  (∏ i : Fin m, C (sizes[i] : ℚ)) * quotientContinuant d s m\n\nnoncomputable def ordinaryDistanceLocalPolynomial (sizes : List ℕ) : ℚ[X] :=\n  ∏ i : Fin sizes.length, (X + C (cGraphWithinDistance sizes.length i.val : ℚ)) ^\n    (sizes[i] - 1)\n\nnoncomputable def ordinaryDistanceLatticePolynomial (sizes : List ℕ) : ℚ[X] :=\n  let B : ℕ := 2 * ((∑ i : Fin sizes.length, sizes[i]) - 1)\n  ∏ k ∈ Finset.Icc (-(B : ℤ)) (B : ℤ), (X - C (k : ℚ)) ^ sizes.length\n\ndef ordinaryDistanceIntegral (sizes : List ℕ) : Prop :=\n  let D : Matrix (CGraphVertices sizes.reverse) (CGraphVertices sizes.reverse) ℝ :=\n    fun u v => ((recursiveCGraph sizes).dist u v : ℝ)\n  ∀ x : ℝ, Module.End.HasEigenvalue (Matrix.toLin' D) x → ∃ k : ℤ, x = (k : ℝ)\n\n/-- Open Problem 14.6, ordinary-distance clause. -/\ndef wishpool_target_prop : Prop :=\n  (∀ sizes : List ℕ, 2 ≤ sizes.length → (∀ a ∈ sizes, 0 < a) →\n    let vertex := (creationBlockCoordinates sizes).symm\n    let D := ordinaryDistanceMatrix sizes\n    let Q := ordinaryDistanceQuotient sizes\n    let P := ordinaryDistanceQuotientPolynomial sizes\n    (recursiveCGraph sizes).Connected ∧\n    (∀ (i j : Fin sizes.length) (u : Fin sizes[i]),\n      Q i j = ∑ v : Fin sizes[j], D (vertex ⟨i, u⟩) (vertex ⟨j, v⟩)) ∧\n    Q.charpoly = P ∧\n    D.charpoly = P * ordinaryDistanceLocalPolynomial sizes ∧\n    (ordinaryDistanceIntegral sizes ↔ P ∣ ordinaryDistanceLatticePolynomial sizes)) ∧\n  (∀ a : ℕ, (recursiveCGraph [a]).Connected →\n    (ordinaryDistanceMatrix [a]).charpoly = X ∧ ordinaryDistanceIntegral [a])\n",
+    "state": "preparing",
+    "target_digest": "49dfbd87fa88b974580ce88d09b330b90406520b913ff0a18cae36853371e09c"
+  },
+  "target_id": "proposition"
+}

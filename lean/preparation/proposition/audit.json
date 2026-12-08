@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both even and odd lengths occur. Blocks of size one are allowed. The connected single-block case is handled by a separate conjunct.",
+      "clause": "graph-domain",
+      "conclusion": "The final complement joins all earlier vertices to the nonempty final independent block, so each pair has distance at most two and the graph is connected.",
+      "definitions": "CGraphVertices is the iterated disjoint sum, and recursiveCGraph complements the disjoint sum with the new complete graph. Reversing the list preserves chronological insertion order.",
+      "dependencies": "Mathlib SimpleGraph, disjoint sum, complement, and native shortest-path distance. Proposition 2.6 supplies the distance interpretation.",
+      "hypotheses": "All creation sizes are positive and at least two blocks are present, ensuring nonempty columns and a connected final join.",
+      "nonvacuity": "The sequences [1,1] and [1,1,1] satisfy the hypotheses and produce connected graphs.",
+      "quantifiers": "Every list of natural block sizes with length at least two and every entry strictly positive, with no parity restriction.",
+      "scope_and_credit": "Definition 2.3 and Proposition 2.6 of arXiv:2611.06981v1 define the construction. Although the survey emphasizes even C-graphs, the literal definition and final join apply to either parity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton block contributes zero on the quotient diagonal. The final block has c=2 and r=1. The index max selects the later creation step in either parity.",
+      "clause": "quotient-rows",
+      "conclusion": "Within a new block the distinct-vertex distance is two, and each subsequent complement toggles adjacency. Cross-block adjacency is initially present at insertion of the later block and toggles thereafter. Summing the resulting entries gives the claimed diagonal and column-weighted off-diagonal.",
+      "definitions": "creationBlockCoordinates identifies the actual vertex with its chronological block and within-block index. The ordinary matrix uses native dist, and cGraphWithinDistance uses zero-based m-1-i, which equals the one-based m-i.",
+      "dependencies": "The block coordinates map actual recursive vertices and ordinaryDistanceMatrix is a rational cast of Mathlib graph distance. Lemma 2.7 justifies equitable reduction for such constant blocks.",
+      "hypotheses": "All creation sizes are positive and at least two blocks are present, ensuring nonempty columns and a connected final join.",
+      "nonvacuity": "For [2,1] the quotient is [[1,1],[2,0]], while [1,1,1] exercises the odd parity and singleton blocks.",
+      "quantifiers": "Every list of natural block sizes with length at least two and every entry strictly positive, with no parity restriction. For every pair of block indices and every vertex in the row block.",
+      "scope_and_credit": "The source gives the general twin quotient. The frozen statement specializes its row sums to creation blocks, including when two different creation blocks lie in the same maximal twin class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K_0=1 and K_1=d_1 give the recurrence base cases. The final diagonal is b_m. For length two this gives b_1 b_2-r_2 squared, times the two sizes.",
+      "clause": "quotient-polynomial",
+      "conclusion": "Divide column j of xI-Q by alpha_j. The resulting symmetric matrix has diagonal b_i and off-diagonal -r_max(i,j). Apply the determinant-one row differences e_i-e_(i+1) and matching column differences, retaining the final row and column. The tridiagonal diagonal is d_i and the off-diagonal is s_i. Expansion gives the K recurrence, and restoring the column scales yields P.",
+      "definitions": "ordinaryDistanceQuotientPolynomial defines b, r, d, s and quotientContinuant in rational polynomials, with a zero-based index and the product of all block sizes.",
+      "dependencies": "Mathlib Matrix.charpoly and Polynomial over Q, plus the continuant recursion. The target states the determinant formula as a conclusion.",
+      "hypotheses": "All creation sizes are positive and at least two blocks are present, ensuring nonempty columns and a connected final join. Positivity makes each column scaling invertible over the rationals.",
+      "nonvacuity": "For [2,1] the quotient polynomial is x^2-x-2, agreeing with the explicit quotient row sums.",
+      "quantifiers": "Every list of natural block sizes with length at least two and every entry strictly positive, with no parity restriction.",
+      "scope_and_credit": "The full explicit ordinary-distance continuant answers the selected ordinary D clause of 14.6. The fixed trureturing theorem derives it by adjacent differences, reusing generic determinant lemmas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For alpha_i=1 the local exponent is zero. If a local root also occurs in P, both multiplicities are included. The full degree is sum of the block sizes.",
+      "clause": "full-polynomial",
+      "conclusion": "The block-constant subspace carries Q while each block sum-zero subspace has dimension alpha_i-1 and eigenvalue -c_i. These subspaces give the full characteristic factorization, including any root shared by the quotient and a local factor.",
+      "definitions": "ordinaryDistanceLocalPolynomial multiplies one factor (X+C c_i) to the natural exponent alpha_i-1 per creation block. D is the actual shortest-path matrix.",
+      "dependencies": "Mathlib rational matrix characteristic polynomial. Lemma 2.7 and Proposition 6.1 establish the general twin-block factorization and local roots.",
+      "hypotheses": "All creation sizes are positive and at least two blocks are present, ensuring nonempty columns and a connected final join.",
+      "nonvacuity": "For [2,1], the predicted full polynomial is (x-2)(x+1)^2, including a shared local and quotient root.",
+      "quantifiers": "Every list of natural block sizes with length at least two and every entry strictly positive, with no parity restriction.",
+      "scope_and_credit": "The general factorization belongs to the original survey and cited literature, with the creation-block continuant and full parity specialization established by the cited trureturing result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated quotient roots are covered by exponent m. The two endpoints of the integer interval are included. Positivity avoids natural subtraction issues in B.",
+      "clause": "integrality",
+      "conclusion": "All local factors have integer roots. Real symmetry gives splitting over the reals, so P also splits and every root of P is an eigenvalue of D. A largest absolute eigenvector coordinate bounds each root by B. A monic degree-m polynomial with roots among these integers divides the lattice polynomial since each root multiplicity is at most m. Conversely divisibility forces its roots into the integer interval. The rational divisibility follows by injective rational-to-real coefficient map and monicity.",
+      "definitions": "ordinaryDistanceIntegral uses the real native-distance matrix through Matrix.toLin' and HasEigenvalue. The lattice polynomial uses the inclusive integer interval [-B,B] and exponent m at each root.",
+      "dependencies": "Uses the real symmetric spectral theorem, the full distance characteristic factorization, root multiplicity, and the maximum-coordinate row-sum bound. These facts are mathematical consequences, rather than added assumptions.",
+      "hypotheses": "All creation sizes are positive and at least two blocks are present, ensuring nonempty columns and a connected final join. D is real symmetric and its row sums are at most 2(N-1), since every distinct-vertex distance is at most two.",
+      "nonvacuity": "C(2,1) is K3 and is integral. C(2,1,2) has quotient polynomial x^3-4x^2-10x+4 with a noninteger root 3-sqrt(7), so the criterion is substantive.",
+      "quantifiers": "Every list of natural block sizes with length at least two and every entry strictly positive, with no parity restriction. The spectrum condition quantifies over all real eigenvalues and requires an integer representative for each one.",
+      "scope_and_credit": "This is the exact finite necessary-and-sufficient arithmetic test chosen for the ordinary-distance clause of 14.6 and the overlapping C-graph D-integrality part of 14.1. Structural classification of integral sequences is further work in research issue 37186.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph with a=0 and edgeless graphs with a>1 fail connectedness. Size a=1 meets it.",
+      "clause": "singleton",
+      "conclusion": "There is exactly one vertex and the distance matrix is zero of dimension one, giving characteristic polynomial X and sole eigenvalue zero.",
+      "definitions": "For one block the recursive complement of a complete graph is edgeless. Connectedness in Mathlib requires nonempty vertices.",
+      "dependencies": "Mathlib connectedness of the bottom graph, matrix characteristic polynomial of zero, and native distance on the singleton.",
+      "hypotheses": "The antecedent of the one-block conjunct is that the actual graph is connected, which forces a=1 and excludes a=0.",
+      "nonvacuity": "The graph constructed from [1] is connected and realizes the claimed boundary case.",
+      "quantifiers": "Every natural one-block size a is considered subject to connectedness of the actual recursively constructed graph.",
+      "scope_and_credit": "Definition 2.3 supplies the one-block graph. The cited registered_result includes precisely this connected one-block conclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0df170b59bab83fbce70543fa207407dd6e98c1b27fbe58f5ca21a4057e074cc",
+  "repository": "lean4human/L4H-20261208-010921-C97C-CGraphOrdinaryDistanceQuotientIntegrality",
+  "reviewer_operation": "site-review-SlyFB65u7utlrOp_xjHezRC6FnV9kZ2z1UJdd53lC4I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original PDF final clause of 14.6 asks for ordinary distance quotient theory including integrality. I checked Definition 2.3, Proposition 2.6, Lemma 2.7, §6 Proposition 6.1, the exact last clause and the overlapping part of 14.1. The frozen bilingual statement gives a precise scope comprising native recursive connected graphs of either parity, exact row sums to each creation block, the quotient and full characteristic polynomials, the bounded divisibility equivalence, and the singleton. The six anchored clauses cover every asserted component, including both directions and repeated roots. Other DQ questions in 14.6 are separate. The original survey poses the question while a later pinned trureturing theorem settles this precise formulation. A structural characterization is outside the frozen statement and remains further work in the cited research record.",
+  "source_digest": "e09f3f862422a5eaa3fd8fb6856465ccd933528f1194813bac4e1ce2af107c28",
+  "target_id": "proposition"
+}
